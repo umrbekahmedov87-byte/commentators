@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><title>Matchroom — Inter vs Lazio</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#151f31;--line:#26344a;--muted:#8796ad;--white:#f5f7fc;--blue:#4b9fff;--cyan:#67d2ef;--gold:#f2c66d;--green:#5bd49b;--red:#ff747e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit}svg{display:block}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px;background:radial-gradient(ellipse at 50% -10%,#162944 0,transparent 45%)}
+header{padding:15px 18px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10;background:#080d18eF;position:sticky;top:0;z-index:9;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#277bdf,#164275);display:grid;place-items:center;color:white}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#8fa3be;font-weight:800}.brand strong{font-size:14px;letter-spacing:.06em}.live{display:flex;align-items:center;gap:6px;font-size:10px;color:#7be0ad;border:1px solid #2c604a;background:#10251f;padding:6px 9px;border-radius:99px}.dot{width:6px;height:6px;background:#6be0a4;border-radius:50%;box-shadow:0 0 10px #6be0a4}
+.page{display:none;padding:16px 15px 20px;animation:fade .16s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid #324a68;border-radius:23px;padding:21px 16px 17px;background:linear-gradient(125deg,#112b49 0%,#101b2c 48%,#132c49 100%);box-shadow:0 18px 55px #0005}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff0b;border-radius:50%;width:240px;height:240px;pointer-events:none}.hero:before{left:-140px;top:-150px}.hero:after{right:-140px;bottom:-170px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.competition{font-size:10px;letter-spacing:.16em;color:#b8cce4;font-weight:800}.season{font-size:10px;color:#a6b6ca}
+.versus{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:3px;text-align:center;padding:22px 0 17px;position:relative;z-index:1}
+.club{display:flex;flex-direction:column;align-items:center;gap:7px}.crest{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-weight:950;font-size:19px;box-shadow:0 8px 24px #0005;border:1px solid #ffffff25}.crest.inter{background:linear-gradient(145deg,#0874b9,#101c3b);color:white}.crest.lazio{background:linear-gradient(145deg,#8bdcff,#2465a1);color:#08203a}.clubname{font-size:clamp(22px,7vw,32px);font-weight:950;letter-spacing:-.06em;line-height:1}.clubcity{font-size:9px;letter-spacing:.15em;color:#9db1ca;font-weight:800}.versus-mid{font-size:20px;font-weight:950;color:#f2c66d}.matchtime{font-size:12px;color:#d9e6f6;font-weight:750}.matchtime b{color:var(--gold);font-size:17px;margin-right:4px}.hero-foot{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;position:relative;z-index:1}.chip{font-size:10px;border:1px solid #ffffff1b;background:#ffffff0b;color:#d5e3f4;border-radius:99px;padding:5px 9px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 10px}.section-head h2{margin:0;font-size:14px;letter-spacing:.02em}.section-head span{font-size:10px;color:var(--muted)}
+.card{background:linear-gradient(150deg,#121d2d,#0e1725);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;min-width:0}.card-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-bottom:12px}.iconbox{width:28px;height:28px;border-radius:9px;background:#1c3049;color:#8fc6ff;display:grid;place-items:center;flex:none}.iconbox svg{width:15px;height:15px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kpi{background:#172438;border:1px solid #263950;border-radius:13px;padding:12px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:65px;height:65px;border-radius:50%;right:-28px;top:-28px;background:#ffffff08}.kpi .label{font-size:10px;color:#91a4bd}.kpi .value{font-size:25px;font-weight:900;letter-spacing:-.04em;margin-top:3px}.kpi .hint{font-size:10px;color:#9aabc0;margin-top:1px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duel-team{font-size:11px;font-weight:850;margin-bottom:9px}.duel-team.left{color:#69b6ff}.duel-team.right{color:#8bdcff;text-align:right}.barline{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:11px}.barline .num{width:22px;font-weight:850}.barline .track{height:7px;background:#26354a;border-radius:99px;flex:1;overflow:hidden}.barline .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#257fe0,#6bbdff)}.barline .fill.r{background:linear-gradient(90deg,#3486c5,#8bdcff)}.barline .statname{width:94px;text-align:center;color:#9cabc0;font-size:10px}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th{color:#8295ad;text-align:left;font-size:9px;letter-spacing:.1em;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid #243349;color:#dce5f2}tr:last-child td{border:0}.score{font-weight:900;color:var(--gold)}.result{font-size:9px;font-weight:850;padding:4px 7px;border-radius:6px}.W{color:#70e0aa;background:#17372d}.D{color:#f3cd79;background:#3b3020}.L{color:#ff9298;background:#3c222b}
+.formrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #243349}.formrow:last-child{border:0}.formleft{display:flex;align-items:center;gap:9px;min-width:0}.formbadge{width:29px;height:29px;border-radius:9px;background:#1c2d43;display:grid;place-items:center;font-size:11px;font-weight:900}.formopp{min-width:0}.formopp b{display:block;font-size:12px}.formopp small{color:var(--muted);font-size:10px}.formscore{font-weight:900;color:#f3cd79;font-size:13px}
+.official-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.official{padding:12px;border:1px solid #293a52;background:#172438;border-radius:12px}.official small{display:block;color:#91a4bd;font-size:9px;letter-spacing:.1em;margin-bottom:5px}.official b{font-size:12px}
+.pitch{border:1px solid #2d614f;background:repeating-linear-gradient(0deg,#123629 0px,#123629 42px,#153e30 42px,#153e30 84px);border-radius:14px;padding:12px;position:relative;overflow:hidden}.pitch:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #ffffff35}.pitch:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #ffffff35;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.formation{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:380px}.line{display:flex;justify-content:space-evenly;align-items:center;gap:4px}.player{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.shirt{width:23px;height:25px;border-radius:6px 6px 8px 8px;background:linear-gradient(135deg,#168ad4,#07518e);border:1px solid #b5dfff;display:grid;place-items:center;font-size:9px;font-weight:900}.shirt.sky{background:linear-gradient(135deg,#a3e6ff,#317bb5);color:#08223b;border-color:#d4f4ff}.player small{font-size:8px;text-shadow:0 1px 3px #000;white-space:nowrap}
+.note{font-size:11px;color:#c6d3e3;background:#192a3d;border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 9px 9px 0}
+.tabs{display:flex;gap:7px;margin-bottom:10px}.tab{border:1px solid var(--line);background:#111d2d;color:#9aabc0;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}.tab.active{color:#e9f4ff;background:#1d3c5c;border-color:#3b6b98}
+textarea{width:100%;min-height:155px;border:1px solid var(--line);background:#091321;border-radius:11px;padding:12px;color:white;font:13px/1.5 inherit;outline:none}.action{border:0;border-radius:10px;background:#2467a7;color:white;font-weight:800;padding:10px 14px;margin-top:9px}
+.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0b1422f5;border-top:1px solid #29384d;backdrop-filter:blur(18px)}.bottom button{border:0;background:none;color:#7f91a9;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:9px;font-weight:750;padding:4px 0}.bottom button svg{width:19px;height:19px}.bottom button.active{color:#79bdff}.bottom button.active svg{filter:drop-shadow(0 0 5px #398fe7)}
+.source{font-size:10px;color:#8294aa;margin-top:10px;line-height:1.5}.source a{color:#83c4ff}
+@media(min-width:600px){.page{padding:22px}.kpis{grid-template-columns:repeat(4,1fr)}.bottom{border-radius:16px 16px 0 0;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+@media(max-width:360px){.versus{grid-template-columns:1fr 45px 1fr}.crest{width:52px;height:52px}.clubname{font-size:23px}.official-grid{grid-template-columns:1fr}.statname{width:70px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m12 3 3 4-2 4h-4L7 7m8 0 4 2-1 5-4 1-1-4m-4-1-4 3 2 5 5 1 2-4"/></svg></div><div><small>FOOTBALL BROADCAST TOOLS</small><strong>MATCHROOM <span style="color:#6ebaff">/ 26</span></strong></div></div><div class="live"><i class="dot"></i> MATCHDAY</div></header>
+
+<section class="page active" id="home">
+ <div class="hero"><div class="hero-top"><span class="competition">SUPERCOPPA ITALIANA</span><span class="season">FINAL · 2026</span></div>
+  <div class="versus"><div class="club"><div class="crest inter">IM</div><div class="clubname">INTER</div><div class="clubcity">MILANO</div></div><div class="versus-mid">VS</div><div class="club"><div class="crest lazio">SSL</div><div class="clubname">LAZIO</div><div class="clubcity">ROMA</div></div></div>
+  <div class="hero-foot"><span class="chip">◷ 22 DEK · 21:00 CET</span><span class="chip">⌖ SAN SIRO · MILAN</span><span class="chip">UZB · 01:00</span></div>
+ </div>
+ <div class="section-head"><h2>O‘YIN KARTASI</h2><span>PRE-MATCH</span></div>
+ <div class="kpis">
+  <div class="kpi"><div class="label">INTER · SUPERCUP</div><div class="value">8×</div><div class="hint">Kubok g‘olibligi</div></div>
+  <div class="kpi"><div class="label">LAZIO · SUPERCUP</div><div class="value">5×</div><div class="hint">Kubok g‘olibligi</div></div>
+  <div class="kpi"><div class="label">H2H · LAST 10</div><div class="value">8–2–0</div><div class="hint">Inter · durang · Lazio</div></div>
+  <div class="kpi"><div class="label">FINAL FORMAT</div><div class="value">90′</div><div class="hint">Durang: ET + penalti</div></div>
+ </div>
+ <div class="section-head"><h2>STATISTIK TAQQOSLASH</h2><span>OXIRGI 5 O‘YIN · DASTLABKI KIRITILGAN MA’LUMOT</span></div>
+ <div class="card"><div class="duel"><div class="duel-team left">INTER</div><div class="duel-team right">LAZIO</div></div>
+  <div class="barline"><span class="num">2</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="statname">G‘ALABA</span><div class="track"><div class="fill r" style="width:80%"></div></div><span class="num" style="text-align:right">4</span></div>
+  <div class="barline"><span class="num">2</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="statname">DURANG</span><div class="track"><div class="fill r" style="width:20%"></div></div><span class="num" style="text-align:right">1</span></div>
+  <div class="barline"><span class="num">1</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="statname">MAG‘LUBIYAT</span><div class="track"><div class="fill r" style="width:0%"></div></div><span class="num" style="text-align:right">0</span></div>
+  <div class="barline"><span class="num">14</span><div class="track"><div class="fill" style="width:93%"></div></div><span class="statname">GOL</span><div class="track"><div class="fill r" style="width:100%"></div></div><span class="num" style="text-align:right">15</span></div>
+ </div>
+ <div class="section-head"><h2>SHARH UCHUN ASOSIY G‘OYALAR</h2></div>
+ <div class="card"><div class="card-title"><span class="iconbox">↗</span>Inter hujumda</div><div class="muted">Lautaro–Thuram juftligi, Dimarco qanotdagi uzatmalari, Barellaning pressing va temp berishi.</div></div>
+ <div class="card"><div class="card-title"><span class="iconbox">⚡</span>Lazio qarshi hujumda</div><div class="muted">Zaccagni va Isaksenning qanotdan ichkariga kirishi, tezkor o‘tishlar va markazdagi kurash.</div></div>
+ <div class="note">Eslatma: ushbu sahifadagi tarixiy va joriy raqamlarni efir oldidan rasmiy manba bilan tasdiqlang. Avvalgi demo ma’lumotlar avtomatik jonli feed emas.</div>
+</section>
+
+<section class="page" id="h2h">
+ <div class="section-head"><h2>OXIRGI 10 TA O‘ZARO O‘YIN</h2><span>HEAD TO HEAD</span></div>
+ <div class="card"><div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="label">INTER</div><div class="value">8</div></div><div class="kpi"><div class="label">DURANG</div><div class="value">2</div></div><div class="kpi"><div class="label">LAZIO</div><div class="value">0</div></div></div></div>
+ <div class="card table-scroll"><table><thead><tr><th>SANA</th><th>TURNIR</th><th>O‘YIN</th><th>HISOB</th></tr></thead><tbody id="h2hbody"></tbody></table></div>
+ <p class="source">Natijalar bazasini tasdiqlash: <a href="https://www.worldfootball.net/" target="_blank">WorldFootball</a> · <a href="https://www.legaseriea.it/" target="_blank">Lega Serie A</a>.</p>
+</section>
+
+<section class="page" id="form">
+ <div class="section-head"><h2>SO‘NGGI 5 UCHRASHUV</h2><span>RECENT FORM</span></div>
+ <div class="tabs"><button class="tab active" data-team="inter">INTER</button><button class="tab" data-team="lazio">LAZIO</button></div>
+ <div class="card" id="formcard"><div id="formlist"></div><div class="source" id="formsummary"></div></div>
+ <div class="section-head"><h2>FORMA INDIKATORI</h2></div>
+ <div class="card"><div id="formdots" style="display:flex;gap:7px"></div><p class="source">Yashil — g‘alaba · sariq — durang · qizil — mag‘lubiyat.</p></div>
+</section>
+
+<section class="page" id="officials">
+ <div class="section-head"><h2>HAKAMLAR BRIGADASI</h2><span>OFFICIALS</span></div>
+ <div class="card"><div class="official-grid">
+  <div class="official"><small>BOSH HAKAM</small><b>Marco Guida</b></div>
+  <div class="official"><small>1-YORDAMCHI</small><b>Giuseppe Perrotti</b></div>
+  <div class="official"><small>2-YORDAMCHI</small><b>Marcello Rossi</b></div>
+  <div class="official"><small>4-HAKAM</small><b>Matteo Marcenaro</b></div>
+  <div class="official"><small>VAR</small><b>Paolo Silvio Mazzoleni</b></div>
+  <div class="official"><small>AVAR</small><b>Aleandro Di Paolo</b></div>
+ </div><p class="source">Rasmiy tayinlovni tekshirish: <a href="https://www.aia-figc.it/" target="_blank">AIA / FIGC</a>.</p></div>
+ <div class="section-head"><h2>HAKAMLIK QAYDLARI</h2></div>
+ <div class="card"><div class="card-title"><span class="iconbox">▣</span>O‘yin boshqaruvi</div><p class="muted">Kartochka mezoni, penalti qarorlari, VAR aralashuvi va qo‘shimcha vaqtni kuzating. Hakamning mavsumiy o‘rtacha statistikasi tasdiqlanmagan bo‘lsa, efirda raqam aytmang.</p></div>
+</section>
+
+<section class="page" id="squad">
+ <div class="section-head"><h2>TAKTIK JOYLASHUV</h2><span>PROBABLE XI</span></div>
+ <div class="tabs"><button class="tab active" data-squad="inter">INTER · 3-5-2</button><button class="tab" data-squad="lazio">LAZIO · 4-3-3</button></div>
+ <div class="pitch"><div class="formation" id="formation"></div></div>
+ <div class="section-head"><h2>MUHIM FUTBOLCHILAR</h2></div>
+ <div class="card"><div class="formrow"><div class="formleft"><div class="formbadge">10</div><div class="formopp"><b>Lautaro Martínez</b><small>Inter · sardor · hujumchi</small></div></div><span class="chip">FINISHER</span></div>
+ <div class="formrow"><div class="formleft"><div class="formbadge">9</div><div class="formopp"><b>Marcus Thuram</b><small>Inter · hujumchi</small></div></div><span class="chip">PACE</span></div>
+ <div class="formrow"><div class="formleft"><div class="formbadge">10</div><div class="formopp"><b>Mattia Zaccagni</b><small>Lazio · sardor · qanot</small></div></div><span class="chip">CREATIVITY</span></div>
+ <div class="formrow"><div class="formleft"><div class="formopp"><b>Nicolò Barella</b><small>Inter · yarim himoya</small></div></div><span class="chip">ENGINE</span></div></div>
+ <p class="source">Tarkiblar taxminiy vizualizatsiya; rasmiy start tarkib bilan almashtiring.</p>
+</section>
+
+<section class="page" id="notes">
+ <div class="section-head"><h2>SHARHCHI ISH MAYDONI</h2><span>PRIVATE NOTES</span></div>
+ <div class="card"><div class="card-title"><span class="iconbox">✎</span>Jonli qaydlar</div><textarea id="notesbox" placeholder="00:00 — o‘yin boshlandi&#10;12:34 — gol / sariq kartochka&#10;..."></textarea><button class="action" id="save">Qaydlarni saqlash</button><div class="source" id="saved"></div></div>
+ <div class="section-head"><h2>MANBALAR</h2></div>
+ <div class="card"><p><a href="https://www.legaseriea.it/" target="_blank">Lega Serie A</a></p><p><a href="https://www.inter.it/en" target="_blank">Inter — rasmiy sayt</a></p><p><a href="https://www.sslazio.it/en" target="_blank">Lazio — rasmiy sayt</a></p><p><a href="https://www.aia-figc.it/" target="_blank">AIA — hakamlar</a></p></div>
+</section>
+
+<nav class="bottom">
+ <button class="active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="m12 3 3 5-3 4-3-4zm-3 5-5-1m11 1 5-1m-8 4v9"/></svg>ASOSIY</button>
+ <button data-page="h2h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h13m0 0-4-4m4 4-4 4M17 17H4m0 0 4-4m-4 4 4 4"/></svg>H2H</button>
+ <button data-page="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7"/></svg>FORMA</button>
+ <button data-page="officials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-5"/></svg>HAKAM</button>
+ <button data-page="squad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6m0-5c3-1 6 1 6 5"/></svg>TARKIB</button>
+</nav>
+</div>
+<script>
+const h2h=[["13.05.2026","A Seriya","Lazio – Inter","0–2"],["09.05.2026","A Seriya","Lazio – Inter","0–3"],["09.11.2025","A Seriya","Inter – Lazio","2–0"],["18.05.2025","A Seriya","Inter – Lazio","2–2"],["25.02.2025","A Seriya","Lazio – Inter","0–3"],["16.12.2024","A Seriya","Lazio – Inter","0–6"],["19.05.2024","A Seriya","Inter – Lazio","1–1"],["19.01.2024","A Seriya","Inter – Lazio","3–0"],["17.12.2023","A Seriya","Lazio – Inter","0–2"],["30.04.2023","A Seriya","Inter – Lazio","3–1"]];
+const forms={inter:[["Genoa","1–0","W","01.12.2026"],["Frosinone","4–4","D","05.12.2026"],["Borussia Dortmund","1–2","L","09.12.2026"],["Torino","3–3","D","13.12.2026"],["Lecce","5–1","W","18.12.2026"]],lazio:[["Lecce","3–0","W","21.11.2026"],["Torino","2–1","W","28.11.2026"],["Atalanta","2–2","D","06.12.2026"],["Roma","2–1","W","13.12.2026"],["Frosinone","6–2","W","18.12.2026"]]};
+const lineups={inter:[["Sommer"],["Bisseck","Akanji","Bastoni"],["Dumfries","Barella","Calhanoglu","Mkhitaryan","Dimarco"],["Lautaro","Thuram"]],lazio:[["Provedel"],["Lazzari","Gila","Romagnoli","Tavares"],["Guendouzi","Rovella","Dele-Bashiru"],["Isaksen","Castellanos","Zaccagni"]]};
+document.getElementById("h2hbody").innerHTML=h2h.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="score">${x[3]}</td></tr>`).join("");
+function showForm(team){let a=forms[team];document.getElementById("formlist").innerHTML=a.map(x=>`<div class="formrow"><div class="formleft"><div class="formbadge">${x[2]}</div><div class="formopp"><b>${x[0]}</b><small>${x[3]}</small></div></div><span class="formscore">${x[1]}</span><span class="result ${x[2]}">${x[2]==="W"?"G‘ALABA":x[2]==="D"?"DURANG":"MAG‘LUBIYAT"}</span></div>`).join("");let w=a.filter(x=>x[2]==="W").length,d=a.filter(x=>x[2]==="D").length,l=a.filter(x=>x[2]==="L").length;document.getElementById("formsummary").textContent=`Jami: ${w} g‘alaba · ${d} durang · ${l} mag‘lubiyat`;document.getElementById("formdots").innerHTML=a.map(x=>`<span style="flex:1;height:8px;border-radius:9px;background:${x[2]==="W"?"#5bd49b":x[2]==="D"?"#f2c66d":"#ff747e"}"></span>`).join("");document.querySelectorAll("[data-team]").forEach(b=>b.classList.toggle("active",b.dataset.team===team))}
+showForm("inter");document.querySelectorAll("[data-team]").forEach(b=>b.addEventListener("click",()=>showForm(b.dataset.team)));
+function drawFormation(team){let lines=lineups[team];document.getElementById("formation").innerHTML=lines.map(row=>`<div class="line">${row.map(name=>`<div class="player"><div class="shirt ${team==="lazio"?"sky":""}">✦</div><small>${name}</small></div>`).join("")}</div>`).join("");document.querySelectorAll("[data-squad]").forEach(b=>b.classList.toggle("active",b.dataset.squad===team))}
+drawFormation("inter");document.querySelectorAll("[data-squad]").forEach(b=>b.addEventListener("click",()=>drawFormation(b.dataset.squad)));
+const pages=[...document.querySelectorAll(".page")],nav=[...document.querySelectorAll("[data-page]")];function go(id){pages.forEach(p=>p.classList.toggle("active",p.id===id));nav.forEach(n=>n.classList.toggle("active",n.dataset.page===id));history.replaceState(null,"","#"+id);scrollTo({top:0,behavior:"instant"})}nav.forEach(n=>n.addEventListener("click",()=>go(n.dataset.page)));window.addEventListener("popstate",()=>{let id=location.hash.slice(1);if(pages.some(p=>p.id===id)){pages.forEach(p=>p.classList.toggle("active",p.id===id));nav.forEach(n=>n.classList.toggle("active",n.dataset.page===id))}});if(pages.some(p=>p.id===location.hash.slice(1)))go(location.hash.slice(1));
+const notes=document.getElementById("notesbox"),saved=document.getElementById("saved");try{notes.value=localStorage.getItem("matchroom-notes")||""}catch(e){}document.getElementById("save").onclick=()=>{try{localStorage.setItem("matchroom-notes",notes.value);saved.textContent="SAQLANDI ✓"}catch(e){saved.textContent="Brauzer saqlashga ruxsat bermadi"}};
+</script></body></html>
